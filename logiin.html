@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luvéa Salon - Login</title>
+
+  <!-- BOOTSTRAP -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom right, #ffd6e8, #fff5f7, #eaeaea);
+      min-height: 100vh;
+    }
+
+    .login-card {
+      margin-top: 90px;
+      padding: 40px;
+      border-radius: 18px;
+      background: #ffffffd9;
+      backdrop-filter: blur(8px);
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.1);
+      transition: 0.4s;
+    }
+
+    .login-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0px 15px 35px rgba(0,0,0,0.15);
+    }
+
+    nav a {
+      transition: 0.4s;
+    }
+
+    nav a:hover {
+      color: #ff79b0 !important;
+      letter-spacing: 1px;
+    }
+
+    button {
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">Luvéa Salon</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- LOGIN FORM -->
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="login-card">
+        <h3 class="text-center mb-4 fw-bold">Login ke Luvéa Salon</h3>
+
+        <form id="loginForm">
+          <div class="mb-3">
+            <label class="fw-medium">Email</label>
+            <input type="email" id="email" class="form-control" placeholder="masukkan email anda">
+          </div>
+
+          <div class="mb-3">
+            <label class="fw-medium">Username</label>
+            <input type="text" id="username" class="form-control" placeholder="masukkan username">
+          </div>
+
+          <div class="mb-3">
+            <label class="fw-medium">Password</label>
+            <input type="password" id="password" class="form-control" placeholder="masukkan password">
+          </div>
+
+          <button class="btn btn-pink w-100 btn btn-primary" type="submit">Masuk</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JAVASCRIPT LOGIN -->
+<script>
+  document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let email = document.getElementById("email").value;
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if(email === "" || user === "" || pass === ""){
+      alert("Semua data harus diisi!");
+      return;
+    }
+
+    if(user === "luvea" && pass === "123"){
+      alert("Login Berhasil! Selamat datang di Luvéa Salon 💖");
+      window.location.href = "LuvéaSalon.html";
+    } else {
+      alert("Email / Username / Password salah!");
+    }
+  });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
